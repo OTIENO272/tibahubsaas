@@ -1,0 +1,386 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PLANS, SITE, onboardUrl, whatsappUrl } from "../lib/site";
+
+const problems = [
+  {
+    title: "Paper queues and lost notes",
+    text: "Keep patient registration, triage vitals, consultations, lab orders and prescriptions on one shared record.",
+  },
+  {
+    title: "Cash and M-Pesa confusion",
+    text: "Track invoices, receipts, M-Pesa payments and cashier shifts with a clear audit trail for every shilling.",
+  },
+  {
+    title: "Stock loss and guesswork",
+    text: "Dispense from the right pharmacy store, monitor batch expiry dates and spot low-stock items early.",
+  },
+];
+
+const journey = [
+  { step: "1", title: "Reception", text: "Register or find a patient with duplicate checks and send them to the queue." },
+  { step: "2", title: "Triage", text: "Record vitals and chief complaint before the patient sees the clinician." },
+  { step: "3", title: "Consultation", text: "Write clinical notes, add diagnoses, order lab tests and prescribe medicines." },
+  { step: "4", title: "Lab & Pharmacy", text: "Verify lab results, print reports and dispense from batch-tracked stock." },
+  { step: "5", title: "Billing & Receipt", text: "Collect cash or M-Pesa, issue receipts and close cashier shifts cleanly." },
+];
+
+const modules: { name: string; desc: string; status: "live" | "soon" }[] = [
+  { name: "Reception & Triage", desc: "Registration, duplicate warnings, appointments, queues and vitals.", status: "live" },
+  { name: "Consultation", desc: "Clinical notes, diagnoses, lab orders and prescriptions.", status: "live" },
+  { name: "Laboratory", desc: "Order worklist, test catalogue, verified results and sample labels.", status: "live" },
+  { name: "Pharmacy & Stock", desc: "Batch dispensing, expiry tracking, labels and store transfers.", status: "live" },
+  { name: "Billing & M-Pesa", desc: "Invoices, receipts, dynamic price list, shifts and reconciliation.", status: "live" },
+  { name: "Wards & Beds", desc: "Inpatient admissions, bed status and discharge workflows.", status: "live" },
+  { name: "Staff & Reports", desc: "Roles, rosters, attendance and management dashboards.", status: "live" },
+  { name: "Specialty Clinics", desc: "MCH, Maternity, Dental, Optical, Radiology, Theatre and Emergency.", status: "soon" },
+];
+
+const faqs = [
+  {
+    q: "Does TibaHub work offline?",
+    a: "No. TibaHub is an installable web app that requires an internet connection for patient, lab, billing and reporting work. When connectivity drops, a banner warns staff and keeps unsaved entries on screen until they reconnect.",
+  },
+  {
+    q: "How is each facility's data separated?",
+    a: "TibaHub uses PostgreSQL Row-Level Security (app.tenant_id) so each hospital tenant is isolated at the database level. Multi-branch isolation tests against a live database are still pending before we advertise full multi-branch certification.",
+  },
+  {
+    q: "Is SHA / SHIF live integration included?",
+    a: "The SHA / SHIF module is included in the codebase in simulation mode by default while AfyaLink sandbox UAT and certification are completed. We do not claim live SHA production certification yet.",
+  },
+  {
+    q: "Can staff install it on phones and computers?",
+    a: "Yes. Open TibaHub in Chrome, Edge or Brave and tap Install app to add it with no app store needed. On iPhone, add it from Safari using Share → Add to Home Screen.",
+  },
+];
+---
+
+<BaseLayout
+  title="TibaHub HMS — Hospital Management Software for Kenyan Clinics & Hospitals"
+  description="Run patient registration, triage, consultation, lab, pharmacy, wards, billing and reports in one secure workspace for Kenyan clinics and hospitals."
+  path="/"
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#040811]">
+    <div class="hero-mesh" data-parallax="-0.14" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
+      <div class="hero-stagger max-w-3xl space-y-5 lg:col-span-7">
+        <p class="inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-teal-50/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-800 dark:border-teal-800/80 dark:bg-teal-950/60 dark:text-teal-300">
+          <span class="mock-pulse-dot h-1.5 w-1.5 rounded-full bg-teal-500" aria-hidden="true"></span>
+          Built for Kenyan clinics &amp; hospitals
+        </p>
+        <h1 class="text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+          Run your clinic or hospital on one clear system.
+        </h1>
+        <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+          Patient registration, triage, consultation, lab, pharmacy, wards, billing and reports in one secure workspace.
+          Install on any phone or computer, no app store needed — internet connection required.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="/about#demo"
+            data-magnetic
+            class="btn-lift inline-flex h-12 items-center justify-center rounded-xl bg-teal-700 px-6 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+          >
+            Book a demo
+          </a>
+          <a
+            href={onboardUrl("standard")}
+            data-event="trial_started"
+            data-magnetic
+            class="btn-lift inline-flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+          >
+            Start {SITE.trialDays}-day free trial
+          </a>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Need to speak to someone first?{" "}
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            data-event="whatsapp_clicked"
+            class="font-semibold text-teal-700 underline underline-offset-2 dark:text-teal-400"
+          >
+            Message us on WhatsApp ({SITE.phoneDisplay})
+          </a>
+        </p>
+      </div>
+
+      <!-- Animated mock dashboard -->
+      <div class="hero-stagger relative lg:col-span-5" data-parallax="0.06">
+        <div data-tilt class="mock-float relative mx-auto max-w-sm rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-slate-700/80 dark:bg-[#0d1626] sm:p-5" aria-hidden="true">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">Front Desk Queue</span>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-slate-50 p-3 dark:bg-slate-900/60">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Patients waiting</p>
+              <p class="text-2xl font-extrabold text-slate-900 dark:text-white">07</p>
+            </div>
+            <span class="mock-pulse-dot inline-flex h-2.5 w-2.5 rounded-full bg-teal-500"></span>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500 dark:text-slate-400">Lab results verified</span>
+              <span class="font-bold text-slate-800 dark:text-slate-200">82%</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div class="mock-bar-fill h-full rounded-full bg-teal-600 dark:bg-teal-500"></div>
+            </div>
+          </div>
+
+          <div class="mock-toast mt-4 flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-3 dark:border-teal-900 dark:bg-teal-950/40">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950">✓</span>
+            <div class="text-left">
+              <p class="text-xs font-bold text-teal-900 dark:text-teal-300">M-Pesa payment received</p>
+              <p class="text-[11px] text-teal-700/80 dark:text-teal-400/80">KES 1,200 · Receipt #TB-0458</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b1220]">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 text-center sm:px-6 md:grid-cols-4">
+      <div class="reveal">
+        <p class="text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+          <span data-count-to={modules.length} data-count-suffix="+">0</span>
+        </p>
+        <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Modules in one system</p>
+      </div>
+      <div class="reveal" style="--reveal-delay:80ms">
+        <p class="text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+          <span data-count-to={journey.length}>0</span>
+        </p>
+        <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Clear steps, reception to receipt</p>
+      </div>
+      <div class="reveal" style="--reveal-delay:160ms">
+        <p class="text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+          <span data-count-to={SITE.trialDays}>0</span>
+        </p>
+        <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Day free trial, no card</p>
+      </div>
+      <div class="reveal" style="--reveal-delay:240ms">
+        <p class="text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+          KES <span data-count-to={PLANS[0].baseMonthlyKes}>0</span>
+        </p>
+        <p class="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Starting price per month</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems solved -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <h2 class="reveal-blur text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+      Built for the daily bottlenecks facilities face
+    </h2>
+    <div class="mt-7 grid gap-5 md:grid-cols-3">
+      {problems.map((p, i) => (
+        <article class="reveal-scale card-lift rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0d1626]" style={`--reveal-delay:${i * 110}ms`}>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">{p.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{p.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Patient journey -->
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#040811]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h2 class="reveal-left text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+        From reception to payment in five clear steps
+      </h2>
+      <ol class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {journey.map((item, i) => (
+          <li
+            class={`reveal-scale card-lift rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0d1626] ${i > 0 ? "journey-line" : ""}`}
+            style={`--reveal-delay:${i * 110}ms`}
+          >
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-teal-700 text-xs font-bold text-white dark:bg-teal-500 dark:text-slate-950">
+              {item.step}
+            </span>
+            <h3 class="mt-3 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Modules in TibaHub</h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+          Only live modules are enabled during onboarding. Planned specialty modules are marked Coming soon.
+        </p>
+      </div>
+      <a href="/features" class="text-sm font-bold text-teal-700 underline underline-offset-4 dark:text-teal-400">
+        Explore all features
+      </a>
+    </div>
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {modules.map((m, i) => (
+        <article class="reveal card-lift rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0b1220]" style={`--reveal-delay:${(i % 4) * 80}ms`}>
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">{m.name}</h3>
+            {m.status === "soon" && (
+              <span class="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+                Coming soon
+              </span>
+            )}
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{m.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+        Security and accountability built in
+      </h2>
+      <ul class="mt-6 grid gap-4 text-sm text-slate-700 dark:text-slate-300 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="reveal card-lift rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0b1220]">
+          <strong class="block text-slate-900 dark:text-white">Database tenant isolation</strong>
+          PostgreSQL Row-Level Security scopes records by tenant.
+        </li>
+        <li class="reveal card-lift rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0b1220]" style="--reveal-delay:80ms">
+          <strong class="block text-slate-900 dark:text-white">Roles &amp; 2FA</strong>
+          Role-based permissions, 12-character password policy and TOTP/email 2FA.
+        </li>
+        <li class="reveal card-lift rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0b1220]" style="--reveal-delay:160ms">
+          <strong class="block text-slate-900 dark:text-white">Audit logging</strong>
+          Sensitive clinical, billing and account actions are recorded.
+        </li>
+        <li class="reveal card-lift rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0b1220]" style="--reveal-delay:240ms">
+          <strong class="block text-slate-900 dark:text-white">Honest status</strong>
+          No certification claimed until formally granted.
+        </li>
+      </ul>
+      <p class="mt-5 text-sm">
+        <a href="/security" class="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-400">
+          Read the full Security &amp; Data page
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing summary -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Straightforward plans</h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+          Prices shown from the onboarding configuration in Kenyan Shillings (KES). Confirm final VAT terms before signing up.
+        </p>
+      </div>
+      <a href="/pricing" class="text-sm font-bold text-teal-700 underline underline-offset-4 dark:text-teal-400">
+        Open pricing &amp; calculator
+      </a>
+    </div>
+    <div class="mt-7 grid gap-5 md:grid-cols-3">
+      {PLANS.map((plan, i) => (
+        <article
+          data-tilt
+          class={`reveal-scale card-lift relative flex flex-col justify-between rounded-2xl border bg-white p-6 dark:bg-[#0d1626] ${
+            plan.id === "standard"
+              ? "plan-popular border-teal-400 dark:border-teal-500"
+              : "border-slate-200 dark:border-slate-800"
+          }`}
+          style={`--reveal-delay:${i * 120}ms`}
+        >
+          {plan.id === "standard" && (
+            <span class="absolute -top-3 left-6 rounded-full bg-teal-700 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white dark:bg-teal-500 dark:text-slate-950">
+              Most popular
+            </span>
+          )}
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">{plan.name}</h3>
+            <p class="mt-2 text-2xl font-extrabold text-teal-700 dark:text-teal-400">
+              KES {plan.baseMonthlyKes.toLocaleString("en-KE")}
+              <span class="text-sm font-normal text-slate-500"> / mo</span>
+            </p>
+            {(plan.perVisitKes > 0 || plan.perShaClaimKes > 0) && (
+              <p class="mt-1 text-xs text-slate-500">
+                {plan.perVisitKes > 0 ? `+ KES ${plan.perVisitKes} per visit` : ""}
+                {plan.perVisitKes > 0 && plan.perShaClaimKes > 0 ? " · " : ""}
+                {plan.perShaClaimKes > 0 ? `+ KES ${plan.perShaClaimKes} per SHA claim` : ""}
+              </p>
+            )}
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">{plan.summary}</p>
+          </div>
+          <a
+            href={onboardUrl(plan.id)}
+            data-event="trial_started"
+            class="btn-lift mt-6 inline-flex h-10 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+          >
+            Start trial
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Common questions</h2>
+      <div class="mt-6 space-y-3">
+        {faqs.map((item, i) => (
+          <div class="faq-item reveal" data-open="false" style={`--reveal-delay:${i * 70}ms`}>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>{item.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>{item.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
+      See TibaHub with your own team.
+    </h2>
+    <p class="mx-auto mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-300">
+      Book a 20-minute walkthrough or launch a trial workspace with no card required.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a
+        href="/about#demo"
+        class="btn-lift inline-flex h-11 items-center justify-center rounded-xl bg-teal-700 px-6 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+      >
+        Book a 20-minute demo
+      </a>
+      <a
+        href={onboardUrl("standard")}
+        data-event="trial_started"
+        class="btn-lift inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+      >
+        Start free trial
+      </a>
+    </div>
+  </section>
+</BaseLayout>

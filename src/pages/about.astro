@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, whatsappUrl } from "../lib/site";
+---
+
+<BaseLayout
+  title="About & Contact — TibaHub HMS"
+  description="Book a 20-minute TibaHub walkthrough or contact our team in Kenya."
+  path="/about"
+>
+  <section class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-stagger relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        About &amp; Contact
+      </p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+        Built in Kenya for clinics and hospitals
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        {SITE.fullName} is built by {SITE.legalName} ({SITE.location}) to give outpatient clinics and hospitals a calm, accountable system from reception to payment.
+      </p>
+    </div>
+  </section>
+
+  <section id="demo" class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
+    <div class="reveal space-y-5 lg:col-span-5">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Book a 20-minute demo</h2>
+      <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        We'll walk your team through patient flow, lab, pharmacy, billing, cashier shifts and reporting — and help you install TibaHub on your phone during the call.
+      </p>
+      <div class="space-y-2 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm dark:border-slate-800 dark:bg-[#0b1220]">
+        <p><strong>Sales email:</strong> <a class="text-teal-700 underline dark:text-teal-400" href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a></p>
+        <p><strong>Support:</strong> <a class="text-teal-700 underline dark:text-teal-400" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p><strong>Phone / WhatsApp:</strong> <a class="text-teal-700 underline dark:text-teal-400" target="_blank" rel="noreferrer" href={whatsappUrl()}>{SITE.phoneDisplay}</a></p>
+        <p><strong>Location:</strong> {SITE.location}</p>
+      </div>
+    </div>
+
+    <div class="reveal card-lift rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0b1220] sm:p-8 lg:col-span-7" style="--reveal-delay:100ms">
+      <div id="demo-status" role="status" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+      <form id="demo-form" class="grid gap-4 sm:grid-cols-2">
+        <!-- Honeypot spam trap -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Full name *</span>
+          <input name="full_name" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="Dr. Jane Mwangi" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Your role *</span>
+          <select name="role" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950">
+            <option>Hospital Director / Owner</option>
+            <option>Facility Administrator</option>
+            <option>Doctor / Clinician</option>
+            <option>Nurse / Matron</option>
+            <option>Pharmacist / Lab Lead</option>
+            <option>IT / Compliance</option>
+          </select>
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Facility name *</span>
+          <input name="facility_name" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="e.g. Lakeview Medical Centre" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">County *</span>
+          <input name="county" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="e.g. Nairobi, Kisumu, Nakuru" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Email address *</span>
+          <input name="email" type="email" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="director@hospital.co.ke" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Phone / WhatsApp *</span>
+          <input name="phone" required class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="07XX XXX XXX" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Preferred date</span>
+          <input name="preferred_date" type="date" class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" />
+        </label>
+        <label class="block text-sm">
+          <span class="mb-1.5 block font-semibold">Preferred time (EAT)</span>
+          <select name="preferred_time" class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm dark:border-slate-700 dark:bg-slate-950">
+            <option>Morning (9:00 AM – 12:00 PM)</option>
+            <option>Afternoon (12:00 PM – 3:00 PM)</option>
+            <option>Late Afternoon (3:00 PM – 5:00 PM)</option>
+          </select>
+        </label>
+        <label class="block text-sm sm:col-span-2">
+          <span class="mb-1.5 block font-semibold">What would you like to see? (optional)</span>
+          <textarea name="focus_areas" rows="3" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm dark:border-slate-700 dark:bg-slate-950" placeholder="e.g. OPD queue, pharmacy stock, M-Pesa reconciliation, cashier shifts"></textarea>
+        </label>
+        <button id="demo-submit" type="submit" class="inline-flex h-12 items-center justify-center rounded-xl bg-teal-700 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-60 dark:bg-teal-500 dark:text-slate-950 sm:col-span-2">
+          Request demo
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ apiBase: SITE.appUrl }}>
+    const form = document.getElementById("demo-form");
+    const statusBox = document.getElementById("demo-status");
+    const submitBtn = document.getElementById("demo-submit");
+
+    function showStatus(ok, msg) {
+      statusBox.textContent = msg;
+      statusBox.className = ok
+        ? "mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
+        : "mb-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200";
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending request…";
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      try {
+        const res = await fetch(apiBase.replace(/\/$/, "") + "/api/v1/devpanel/public/demo-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showStatus(false, body?.error?.message || "Could not submit your request. Please try again.");
+        } else {
+          showStatus(true, body?.message || "Demo request received. Our team will reach out shortly.");
+          form.reset();
+        }
+      } catch {
+        showStatus(false, "Network error. Please check your connection or contact us on WhatsApp.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request demo";
+      }
+    });
+  </script>
+</BaseLayout>

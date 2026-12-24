@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { onboardUrl } from "../lib/site";
+
+const liveFeatures = [
+  {
+    eyebrow: "Front Desk",
+    title: "Reception & Triage",
+    summary: "Move patients from check-in to the right room with fewer paper slips and fewer duplicate files.",
+    points: [
+      "Fast patient search and registration with duplicate warnings",
+      "Appointments and live department queues",
+      "Triage vitals and chief complaint captured before consultation",
+    ],
+  },
+  {
+    eyebrow: "Clinical",
+    title: "Consultation & Prescriptions",
+    summary: "Give doctors and clinicians one clear screen during every visit.",
+    points: [
+      "Patient history, allergies and previous visits in context",
+      "Structured clinical notes and diagnoses",
+      "Direct lab orders and prescriptions sent to the right desk",
+    ],
+  },
+  {
+    eyebrow: "Diagnostics",
+    title: "Laboratory",
+    summary: "Track every sample from order to verified result and printed report.",
+    points: [
+      "Configurable test catalogue with structured result fields",
+      "Worklist, sample labels and result verification steps",
+      "Printable lab reports linked to the patient's visit",
+    ],
+  },
+  {
+    eyebrow: "Supply Chain",
+    title: "Pharmacy & Multi-Store Stock",
+    summary: "Control dispensing and spot expiry or low-stock risks before they disrupt care.",
+    points: [
+      "Dispensing by exact pharmacy store with printable labels",
+      "Batch-tracked stock ledger with expiry and reorder alerts",
+      "Inter-store and inter-branch stock transfers (transfer_out / transfer_in)",
+    ],
+  },
+  {
+    eyebrow: "Finance",
+    title: "Billing, M-Pesa & Cashier Shifts",
+    summary: "Keep every shilling traceable from invoice to receipt and end-of-day shift close.",
+    points: [
+      "Dynamic price lists and automatic visit charge capture",
+      "Cash, M-Pesa billing configuration and payment reconciliation",
+      "Cashier shift open/close controls keeping SHA claims separate from cash variance",
+    ],
+  },
+  {
+    eyebrow: "Inpatient",
+    title: "Wards & Beds",
+    summary: "Manage inpatient care without losing sight of bed availability or running charges.",
+    points: [
+      "Ward setup, bed availability and patient admissions",
+      "Inpatient prescriptions and daily care tracking",
+      "Discharge workflows linked to billing",
+    ],
+  },
+  {
+    eyebrow: "Operations",
+    title: "Staff, Roster & Reports",
+    summary: "Know who is on duty, who accessed what and how the facility is performing.",
+    points: [
+      "Role-based access with one login per staff member across branches",
+      "Staff roster and optional geofenced clock-in/clock-out",
+      "Owner dashboard, financial reports, audit log and CSV exports",
+    ],
+  },
+];
+
+const comingSoon = [
+  "Maternal & Child Health (MCH / ANC)",
+  "Maternity & Labour",
+  "Paediatrics Clinic",
+  "Radiology & Imaging (X-Ray / Ultrasound)",
+  "Dental Clinic",
+  "Eye & Optical Clinic",
+  "Physiotherapy & Rehab",
+  "Operating Theatre & Surgical",
+  "Accident & Emergency (Casualty)",
+  "Comprehensive Care Clinic (CCC / HIV)",
+  "Nutrition & Dietetics",
+];
+---
+
+<BaseLayout
+  title="Features — TibaHub HMS"
+  description="Explore every live module in TibaHub HMS: reception, triage, consultation, lab, pharmacy, billing & M-Pesa, wards, staff and reports."
+  path="/features"
+>
+  <section class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-stagger relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Live Modules
+      </p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+        Everything a clinic or hospital runs every day
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Every feature below exists in TibaHub today. Unbuilt specialty clinics are listed separately as Coming soon.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-2">
+      {liveFeatures.map((f, i) => (
+        <article class="reveal card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0b1220]" style={`--reveal-delay:${(i % 2) * 90}ms`}>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            {f.eyebrow}
+          </p>
+          <h2 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">{f.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{f.summary}</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            {f.points.map((pt) => (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Specialty clinics roadmap</h2>
+        <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+          Coming soon
+        </span>
+      </div>
+      <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+        These modules appear disabled during onboarding until they are completed and tested. We do not sell them as live features today.
+      </p>
+      <ul class="mt-6 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        {comingSoon.map((item) => (
+          <li class="flex items-center justify-between gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 text-slate-600 dark:border-slate-700 dark:bg-[#0b1220] dark:text-slate-400">
+            <span>{item}</span>
+            <span class="shrink-0 font-mono text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">Soon</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">See these workflows in your own setup</h2>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a
+        href="/about#demo"
+        class="btn-lift inline-flex h-11 items-center justify-center rounded-xl bg-teal-700 px-6 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+      >
+        Book a demo
+      </a>
+      <a
+        href={onboardUrl("standard")}
+        class="btn-lift inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-bold text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+      >
+        Start free trial
+      </a>
+    </div>
+  </section>
+</BaseLayout>

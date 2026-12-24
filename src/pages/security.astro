@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const controls = [
+  {
+    title: "Database-level tenant isolation",
+    body: "TibaHub uses PostgreSQL Row-Level Security (app.tenant_id) on a limited runtime role so each hospital tenant's queries stay scoped to its own data.",
+  },
+  {
+    title: "Role-based access & single login per person",
+    body: "Permissions are checked on every server route. Staff get one account and can be granted access to assigned branches only.",
+  },
+  {
+    title: "Password policy, 2FA & session controls",
+    body: "Accounts require at least 12 characters with mixed case, numbers and symbols, support TOTP and email OTP two-step verification, and lock after 15 minutes of inactivity.",
+  },
+  {
+    title: "Audit trail",
+    body: "Sensitive actions — including logins, patient views, cross-branch views, billing changes, stock adjustments and configuration updates — are written to the audit log.",
+  },
+  {
+    title: "Encrypted credentials",
+    body: "Integration secrets (such as payment and SHA gateway credentials) are encrypted with Fernet before storage.",
+  },
+  {
+    title: "Backups & disaster recovery",
+    body: "Manual and scheduled snapshot tools exist in the platform console with optional Google Drive OAuth 2.0 upload and email copy fallback. Full database recovery uses PostgreSQL pg_dump / pg_restore.",
+  },
+];
+---
+
+<BaseLayout
+  title="Security & Data — TibaHub HMS"
+  description="How TibaHub protects hospital data: PostgreSQL RLS isolation, access roles, 2FA, audit trail, encrypted secrets, backups and honest certification status."
+  path="/security"
+>
+  <section class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-stagger relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Security &amp; Data
+      </p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+        Clear, verifiable safeguards — no exaggerated claims
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Every control listed here is implemented in the TibaHub codebase. Areas still pending independent certification or live UAT are stated plainly below.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-5 md:grid-cols-2">
+      {controls.map((c, i) => (
+        <article class="reveal card-lift rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0b1220]" style={`--reveal-delay:${(i % 2) * 90}ms`}>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">{c.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{c.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Current status &amp; open items</h2>
+      <ul class="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+        <li class="reveal rounded-xl border border-amber-300/70 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40">
+          <strong>DHA certification:</strong> Not claimed yet. Live AfyaLink / SHA integration defaults to simulation mode until sandbox UAT and formal sign-off are complete.
+        </li>
+        <li class="reveal rounded-xl border border-amber-300/70 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40" style="--reveal-delay:80ms">
+          <strong>Hosting &amp; data residency:</strong> Placeholder — confirm production VPS region and backup location before publishing compliance documentation.
+        </li>
+        <li class="reveal rounded-xl border border-amber-300/70 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/40" style="--reveal-delay:160ms">
+          <strong>Kenya Data Protection Act, 2019:</strong> Architecture is designed with tenant isolation, audit trails and access controls; formal legal review of terms, privacy and DPA notices is pending.
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PLANS, SITE, onboardUrl } from "../lib/site";
+---
+
+<BaseLayout
+  title="Pricing — TibaHub HMS"
+  description="Transparent monthly plans in Kenyan Shillings (KES) with an interactive monthly cost calculator for clinics and hospitals."
+  path="/pricing"
+>
+  <section class="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-stagger relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Pricing
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-5xl">
+        Simple plans in Kenyan Shillings
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Start with a {SITE.trialDays}-day free trial with no card required. Plan prices below come directly from the TibaHub onboarding configuration.
+      </p>
+    </div>
+  </section>
+
+  <!-- Plans grid -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 md:grid-cols-3">
+      {PLANS.map((plan, i) => (
+        <article
+          class={`reveal card-lift relative flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-sm dark:bg-[#0b1220] ${
+            plan.id === "standard" ? "border-teal-400 dark:border-teal-600" : "border-slate-200 dark:border-slate-800"
+          }`}
+          style={`--reveal-delay:${i * 100}ms`}
+        >
+          {plan.id === "standard" && (
+            <span class="absolute -top-3 left-6 rounded-full bg-teal-700 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white dark:bg-teal-500 dark:text-slate-950">
+              Most popular
+            </span>
+          )}
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">{plan.name}</h2>
+            <p class="mt-3 text-3xl font-extrabold text-teal-700 dark:text-teal-400">
+              KES {plan.baseMonthlyKes.toLocaleString("en-KE")}
+              <span class="text-sm font-normal text-slate-500"> / mo</span>
+            </p>
+            <p class="mt-1 font-mono text-xs text-slate-500">
+              {plan.perVisitKes > 0 ? `+ KES ${plan.perVisitKes} / visit` : "No per-visit fee"}
+              {plan.perShaClaimKes > 0 ? ` · + KES ${plan.perShaClaimKes} / SHA claim` : ""}
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">{plan.summary}</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              {plan.includes.map((inc) => (
+                <li class="flex items-start gap-2">
+                  <span aria-hidden="true" class="font-bold text-teal-600 dark:text-teal-400">✓</span>
+                  <span>{inc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href={onboardUrl(plan.id)}
+            data-event="trial_started"
+            class="btn-lift mt-7 inline-flex h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+          >
+            Start {plan.name} trial
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Lightweight vanilla-JS cost calculator -->
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#060a12]">
+    <div class="reveal mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <div class="card-lift rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0b1220] sm:p-8">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Estimate your monthly cost</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Pick a plan and adjust your expected monthly visits to preview the total.
+        </p>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-semibold">
+            <span class="mb-1.5 block">Plan</span>
+            <select id="calc-plan" class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950">
+              <option value="starter">Clinic Starter (KES 10,000)</option>
+              <option value="standard" selected>Hospital Standard (KES 25,000 + KES 15/visit)</option>
+              <option value="enterprise">Enterprise Network (KES 65,000 + KES 15/visit + KES 25/claim)</option>
+            </select>
+          </label>
+          <label class="block text-sm font-semibold">
+            <span class="mb-1.5 block">Estimated SHA claims / month</span>
+            <input id="calc-claims" type="number" min="0" max="10000" value="0" class="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950" />
+          </label>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-sm font-semibold">
+            <label for="calc-visits">Estimated visits / month</label>
+            <span id="calc-visits-label" class="font-mono text-base font-bold text-teal-700 dark:text-teal-400">600</span>
+          </div>
+          <input id="calc-visits" type="range" min="50" max="5000" step="50" value="600" class="mt-2 w-full accent-teal-600" />
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-teal-200 bg-teal-50 p-5 dark:border-teal-900 dark:bg-teal-950/40">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-teal-800 dark:text-teal-300">Estimated monthly total</p>
+            <p id="calc-total" class="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">KES 34,000</p>
+            <p id="calc-breakdown" class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">Base KES 25,000 + 600 visits × KES 15</p>
+          </div>
+          <a
+            id="calc-cta"
+            href={onboardUrl("standard")}
+            data-event="trial_started"
+            class="inline-flex h-11 items-center justify-center rounded-xl bg-teal-700 px-5 text-sm font-bold text-white hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+          >
+            Start this trial
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">
+          Trial duration &amp; VAT note: confirm whether prices exclude VAT and confirm final trial length ({SITE.trialDays} days in onboarding UI vs 14 days in settings store).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ appUrl: SITE.appUrl }}>
+    const PRICES = {
+      starter: { base: 10000, visit: 0, claim: 0 },
+      standard: { base: 25000, visit: 15, claim: 0 },
+      enterprise: { base: 65000, visit: 15, claim: 25 },
+    };
+    const planEl = document.getElementById("calc-plan");
+    const visitsEl = document.getElementById("calc-visits");
+    const claimsEl = document.getElementById("calc-claims");
+    const visitsLbl = document.getElementById("calc-visits-label");
+    const totalEl = document.getElementById("calc-total");
+    const breakEl = document.getElementById("calc-breakdown");
+    const ctaEl = document.getElementById("calc-cta");
+
+    function updateCalc() {
+      const planKey = planEl.value;
+      const p = PRICES[planKey] || PRICES.standard;
+      const visits = Math.max(0, Number(visitsEl.value) || 0);
+      const claims = Math.max(0, Number(claimsEl.value) || 0);
+      const total = p.base + visits * p.visit + claims * p.claim;
+      visitsLbl.textContent = visits.toLocaleString("en-KE");
+      totalEl.textContent = "KES " + total.toLocaleString("en-KE");
+      totalEl.classList.remove("calc-pulse");
+      void totalEl.offsetWidth;
+      totalEl.classList.add("calc-pulse");
+      setTimeout(() => totalEl.classList.remove("calc-pulse"), 200);
+      const parts = ["Base KES " + p.base.toLocaleString("en-KE")];
+      if (p.visit > 0) parts.push(visits.toLocaleString("en-KE") + " visits × KES " + p.visit);
+      if (p.claim > 0 && claims > 0) parts.push(claims.toLocaleString("en-KE") + " claims × KES " + p.claim);
+      breakEl.textContent = parts.join(" + ");
+      ctaEl.href = appUrl.replace(/\/$/, "") + "/onboard?plan=" + planKey;
+    }
+
+    [planEl, visitsEl, claimsEl].forEach((el) => el && el.addEventListener("input", updateCalc));
+    updateCalc();
+  </script>
+</BaseLayout>
